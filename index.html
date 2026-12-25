@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Michael A. Smallwood - Michigan, USA</title>
+<meta name="description" content="Mike Smallwood is a software engineer from Michigan.">
+<meta name="robots" content="noimageindex, max-image-preview:none">
+<link rel="canonical" href="https://mikesmallwood.com/">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="touch-icon.png">
+<meta property="og:title" content="Mike Smallwood">
+<meta property="og:description" content="Software engineer from Michigan.">
+<meta property="og:url" content="https://mikesmallwood.com/">
+<meta property="og:image" content="https://mikesmallwood.com/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--sky:#4a93c6}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:#05060c}.started body{background:var(--sky)}
+canvas{position:fixed;left:0;top:0;display:block;touch-action:pinch-zoom;image-rendering:pixelated}
+#start{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;padding:16px 20px;overflow:auto;color:#fff6da;font:18px/1.5 ui-monospace,Menlo,Consolas,monospace;text-align:center}
+#start h1{margin:0;font-size:clamp(31px,8.6vw,68px);line-height:1.15}
+#start p{margin:10px 0 0;font-size:min(1em,4.1vw);white-space:nowrap}
+#start nav{display:flex;gap:12px;margin:26px 0 0}
+#start a,#start button{box-sizing:border-box;min-height:46px;padding:8px 20px;border:2px solid #fff6da;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+#start a:hover{background:#fff6da;color:#1d1720}
+#start button{margin-top:88px;padding:12px 30px;border-color:#ffd98a;background:#ffd98a;color:#1d1720;font-weight:600}
+#start button:hover{border-color:#fff6da;background:#fff6da}
+#start a:focus-visible,#start button:focus-visible{outline:3px solid #ffd98a;outline-offset:4px}
+@media (max-height:460px){#start nav{margin-top:14px}#start button{margin-top:42px}}
+/* After Start, only the heading is left, for screen readers. */
+.started #start{position:absolute;inset:auto;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.started #start>:not(h1){display:none}
+#info{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:51px;height:51px;padding:6px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#info canvas{position:static;width:39px;height:39px}
+html:not(.started) #info{display:none}
+#info:hover{filter:brightness(1.15)}
+#info:focus-visible,#care button:focus-visible,#tip button:focus-visible{outline:3px solid #1d1720;box-shadow:0 0 0 6px #fff6da}
+#care:not(:focus-within),#news{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#care:focus-within{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:12px;box-sizing:border-box;width:max-content;max-width:calc(100vw - 140px);padding:12px;background:#1d1720e6}
+@media (max-width:600px){#care:focus-within{top:72px;max-width:calc(100vw - 24px)}}
+#care button{min-height:44px;padding:0 14px;border:0;background:#f6ead2;color:#2f2321;font:15px/1.2 ui-monospace,Menlo,Consolas,monospace;cursor:pointer}
+#tip{position:fixed;right:max(16px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 64px);display:flex;align-items:center;gap:12px;box-sizing:border-box;width:min(390px,100vw - 32px);padding:10px;border:4px solid #1d1720;box-shadow:6px 6px 0 #1d172080;background:#f6ead2;color:#2f2321;font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;visibility:hidden;transform:translateX(calc(100% + 40px));transition:transform .4s ease-in,visibility 0s .4s}
+#tip.on{visibility:visible;transform:none;transition:transform .5s cubic-bezier(.2,.9,.3,1.12)}
+#tip p{flex:1;margin:0}
+#tip canvas{position:static;flex:none}
+#tip>canvas{width:64px;height:64px;border:3px solid #1d1720}
+@media (prefers-reduced-motion:reduce){#tip,#tip.on{transition:none}}
+@media (max-width:600px){#care:focus-within~#tip{top:310px}}
+@media (max-width:360px){#tip{gap:9px;padding:8px;font-size:13px}#tip>canvas{width:48px;height:48px}}
+#card{box-sizing:border-box;margin-top:max(12px,8dvh);width:min(470px,100vw - 32px);max-height:calc(100dvh - 24px);overflow:auto;padding:0;border:4px solid #1d1720;box-shadow:8px 8px 0 #0c122499;background:#f6ead2;color:#2f2321;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace}
+#card::backdrop{background:#0c1224bf}
+#card header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:5px 5px 5px 22px;border-bottom:4px solid #1d1720;background:#7a3029;color:#fff6da}
+#card h2{margin:0;font-size:19px;line-height:1.3;outline:0}
+#card header button,#tip button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:3px solid #1d1720;background:#f6ead2;cursor:pointer}
+#card header button:hover,#tip button:hover{background:#ecd9b4}
+#card header canvas,#tip button canvas{position:static;width:22px;height:22px}
+#card .body{padding:14px 22px 20px}
+#card h3{margin:0;padding-top:16px;border-top:2px solid #d9c5a0;font-size:17px;line-height:1.3}
+#card p{margin:8px 0 12px}
+#card nav{display:flex;gap:10px;margin:14px 0 20px}
+#card a,#card .foot button{display:inline-block;box-sizing:border-box;min-height:44px;padding:8px 18px;border:2px solid #7a3029;color:#7a3029;background:none;font:inherit;text-decoration:none;cursor:pointer}
+#card a:hover{background:#ecd9b4}
+#card .foot{margin-top:18px}
+#card .foot button{background:#7a3029;color:#fff6da}
+#card .foot button:hover{background:#94403a}
+#card a:focus-visible,#card button:focus-visible{outline:3px solid #2c4a66;outline-offset:2px}
+#card header button:focus-visible{outline-color:#fff6da;outline-offset:-1px}
+@media (max-width:360px),(max-height:620px){#card{font-size:14px;line-height:1.4}#card h2{font-size:17px}#card header{padding-left:16px}#card .body{padding:8px 16px 12px}#card h3{padding-top:12px;font-size:15px}#card nav{margin:10px 0 12px}#card p{margin:6px 0 8px}#card .foot{margin-top:8px}}
+@media (max-height:620px) and (min-width:560px){#card{width:540px}}
+#panel{position:fixed;left:12px;top:12px;width:300px;padding:8px 12px 12px;background:#1c1a26ee;color:#f2ead9;font:13px/1.35 ui-monospace,monospace}
+#debug{margin:0 0 8px;font:inherit}
+#acts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#acts button{padding:5px 0;border:0;background:#3a3750;color:inherit;font:inherit;cursor:pointer}
+#acts button:hover{background:#524e70}
+#acts button:focus-visible{outline:2px solid #f0d58a}
+</style>
+<script>/* no flash of the title for someone who's been here */try{if(sessionStorage['yard-started']||localStorage['yard-started'])document.documentElement.className='started'}catch{}</script>
+</head>
+<body>
+<main>
+<canvas id="yard"></canvas>
+<header id="start">
+<h1>Mike Smallwood</h1>
+<p>Software Engineer • Michigan, USA</p>
+<nav aria-label="Contact"><a href="mailto:mike@mikesmallwood.com">Email</a><a href="https://www.linkedin.com/in/msmallwood">LinkedIn</a></nav>
+</header>
+<button id="info" type="button" title="About" aria-label="About Mike Smallwood" aria-haspopup="dialog"></button>
+</main>
+<dialog id="card" aria-labelledby="mike">
+<header>
+<h2 id="mike" tabindex="-1" autofocus>Mike Smallwood</h2>
+<form method="dialog"><button aria-label="Close"></button></form>
+</header>
+<div class="body">
+<p>I'm a software engineer from Michigan.</p>
+<nav aria-label="Contact"><a href="mailto:mike@mikesmallwood.com">Email</a><a href="https://www.linkedin.com/in/msmallwood">LinkedIn</a></nav>
+<form class="foot" method="dialog"><button>Close</button></form>
+</div>
+</dialog>
+<script src="yard.js?ddc21be1"></script>
+</body>
+</html>
